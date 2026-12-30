@@ -5,11 +5,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o RamenVisuals-easy.zip -x ".github/*"
+      - run: unzip -o CristianoVisuals-v6-github.zip -d app
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '25' }
+        with:
+          distribution: temurin
+          java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '9.8.0' }
+        with:
+          gradle-version: 9.2.1
+      - name: Menu photo
+        working-directory: app
+        run: |
+          mkdir -p src/main/resources/assets/cristianovisuals/textures/gui
+          convert background.jpg -auto-orient src/main/resources/assets/cristianovisuals/textures/gui/menu_bg.png
       - run: gradle build
+        working-directory: app
       - uses: actions/upload-artifact@v4
-        with: { name: ramen-visuals, path: build/libs/*.jar }
+        with:
+          name: CristianoVisuals
+          path: app/build/libs/*.jar
